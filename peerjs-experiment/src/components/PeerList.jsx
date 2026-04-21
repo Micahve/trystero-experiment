@@ -6,7 +6,10 @@ function shortId(id) {
   return id.slice(0, 8)
 }
 
-function PeerItem({ peerId }) {
+function PeerItem({ peer }) {
+  const displayId = peer.stableId ?? peer.peerId
+  const isIdentified = !!peer.stableId
+
   return (
     <Box
       sx={{
@@ -25,38 +28,42 @@ function PeerItem({ peerId }) {
           width: 7,
           height: 7,
           borderRadius: '50%',
-          background: '#3f39fb',
-          boxShadow: '0 0 6px #3f39fb66',
+          background: isIdentified ? '#3f39fb' : '#573e92',
+          boxShadow: isIdentified ? '0 0 6px #3f39fb66' : 'none',
           flexShrink: 0,
+          transition: 'all 0.4s ease',
         }}
       />
-      <Typography
-        sx={{
-          fontFamily: "'DM Mono', monospace",
-          fontSize: '12px',
-          color: 'var(--color-text)',
-          letterSpacing: '0.04em',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-          flex: 1,
-        }}
-        title={peerId}
-      >
-        {shortId(peerId)}
+      <Box sx={{ flex: 1, overflow: 'hidden' }}>
         <Typography
-          component="span"
-          sx={{ fontSize: '11px', color: 'var(--color-text-dim)', ml: 0.5 }}
+          sx={{
+            fontFamily: "'DM Mono', monospace",
+            fontSize: '12px',
+            color: 'var(--color-text)',
+            letterSpacing: '0.04em',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+          }}
+          title={displayId}
         >
-          …
+          {shortId(displayId)}
+          <Typography component="span" sx={{ fontSize: '11px', color: 'var(--color-text-dim)', ml: 0.5 }}>
+            …
+          </Typography>
         </Typography>
-      </Typography>
+        {!isIdentified && (
+          <Typography sx={{ fontSize: '9px', color: 'var(--color-text-dim)', letterSpacing: '0.06em' }}>
+            identifying…
+          </Typography>
+        )}
+      </Box>
     </Box>
   )
 }
 
 export default function PeerList({ peers, selfId, connected }) {
-  const peerIds = Object.keys(peers)
+  const peerValues = Object.values(peers)
 
   return (
     <Box
@@ -70,14 +77,7 @@ export default function PeerList({ peers, selfId, connected }) {
         overflow: 'hidden',
       }}
     >
-      {/* Header */}
-      <Box
-        sx={{
-          px: 2,
-          py: 1.5,
-          borderBottom: '1px solid var(--color-border)',
-        }}
-      >
+      <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid var(--color-border)' }}>
         <Typography
           sx={{
             fontFamily: "'Syne', sans-serif",
@@ -91,9 +91,7 @@ export default function PeerList({ peers, selfId, connected }) {
         </Typography>
       </Box>
 
-      {/* Peer list */}
       <Box sx={{ flex: 1, overflowY: 'auto', p: 1.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
-        {/* Self */}
         {connected && (
           <Box
             sx={{
@@ -142,8 +140,8 @@ export default function PeerList({ peers, selfId, connected }) {
           </Box>
         )}
 
-        {peerIds.map((id) => (
-          <PeerItem key={id} peerId={id} />
+        {peerValues.map((peer) => (
+          <PeerItem key={peer.peerId} peer={peer} />
         ))}
 
         {!connected && (
@@ -161,7 +159,7 @@ export default function PeerList({ peers, selfId, connected }) {
           </Typography>
         )}
 
-        {connected && peerIds.length === 0 && (
+        {connected && peerValues.length === 0 && (
           <Typography
             sx={{
               fontSize: '11px',
@@ -177,15 +175,8 @@ export default function PeerList({ peers, selfId, connected }) {
         )}
       </Box>
 
-      {/* Footer: peer count */}
       {connected && (
-        <Box
-          sx={{
-            px: 2,
-            py: 1,
-            borderTop: '1px solid var(--color-border)',
-          }}
-        >
+        <Box sx={{ px: 2, py: 1, borderTop: '1px solid var(--color-border)' }}>
           <Typography
             sx={{
               fontFamily: "'DM Mono', monospace",
@@ -194,7 +185,7 @@ export default function PeerList({ peers, selfId, connected }) {
               letterSpacing: '0.06em',
             }}
           >
-            {peerIds.length + (connected ? 1 : 0)} user{peerIds.length + 1 !== 1 ? 's' : ''} total
+            {peerValues.length + 1} user{peerValues.length + 1 !== 1 ? 's' : ''} total
           </Typography>
         </Box>
       )}
