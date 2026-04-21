@@ -1,12 +1,15 @@
 {
-  "name": "peerjs-experiment",
+  "name": "trystero-chat",
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "main": "electron/main.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder --config electron/builder.json"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
@@ -20,6 +23,10 @@
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.2",
-    "vite": "^5.4.8"
+    "concurrently": "^9.0.0",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0",
+    "vite": "^5.4.8",
+    "wait-on": "^8.0.0"
   }
 }

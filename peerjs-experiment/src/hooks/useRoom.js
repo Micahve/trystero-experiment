@@ -161,6 +161,11 @@ export function useRoom() {
     setPeers({})
   }, [])
 
+  const clearHistory = useCallback(() => {
+    setMessages([])
+    localStorage.removeItem(STORAGE_HISTORY_KEY)
+  }, [])
+
   useEffect(() => {
     return () => {
       if (roomRef.current) roomRef.current.leave()
@@ -175,6 +180,7 @@ export function useRoom() {
     connect,
     disconnect,
     sendMessage,
+    clearHistory,
     selfId: selfId.current,
   }
 }

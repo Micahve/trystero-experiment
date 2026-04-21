@@ -1,0 +1,30 @@
+{
+  "appId": "com.yourname.trystero-chat",
+  "productName": "P2P Chat",
+  "directories": {
+    "buildResources": "electron",
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "electron/icon.png"
+  },
+  "nsis": {
+    "oneClick": true,
+    "installerIcon": "electron/icon.png",
+    "uninstallerIcon": "electron/icon.png",
+    "shortcutName": "P2P Chat"
+  },
+  "mac": {
+    "target": "dmg",
+    "icon": "electron/icon.png"
+  },
+  "linux": {
+    "target": "AppImage",
+    "icon": "electron/icon.png"
+  }
+}

@@ -8,7 +8,7 @@ import MessageInput from './components/MessageInput.jsx'
 import PeerList from './components/PeerList.jsx'
 
 export default function App() {
-  const { connected, connecting, peers, messages, connect, disconnect, sendMessage, selfId } = useRoom()
+  const { connected, connecting, peers, messages, connect, disconnect, sendMessage, clearHistory, selfId } = useRoom()
 
   return (
     <ThemeProvider theme={theme}>
@@ -28,6 +28,7 @@ export default function App() {
           connecting={connecting}
           onConnect={connect}
           onDisconnect={disconnect}
+          onClearHistory={clearHistory}
           peerCount={Object.keys(peers).length}
         />
 

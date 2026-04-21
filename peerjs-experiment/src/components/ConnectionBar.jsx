@@ -1,7 +1,7 @@
 import React from 'react'
 import { Box, Button, Chip, Typography } from '@mui/material'
 
-export default function ConnectionBar({ connected, connecting, onConnect, onDisconnect, peerCount }) {
+export default function ConnectionBar({ connected, connecting, onConnect, onDisconnect, onClearHistory, peerCount }) {
   return (
     <Box
       sx={{
@@ -97,51 +97,72 @@ export default function ConnectionBar({ connected, connecting, onConnect, onDisc
         )}
       </Box>
 
-      {/* Action button */}
-      {!connected ? (
-        <Button
-          variant="contained"
-          onClick={onConnect}
-          disabled={connecting}
-          sx={{
-            background: 'linear-gradient(135deg, #3a31d8 0%, #3f39fb 100%)',
-            color: '#ebe9fc',
-            fontSize: '12px',
-            px: 2.5,
-            py: 0.75,
-            minWidth: 120,
-            '&:hover': {
-              background: 'linear-gradient(135deg, #4a41e8 0%, #5f5afc 100%)',
-            },
-            '&:disabled': {
-              background: 'rgba(63, 57, 251, 0.3)',
-              color: 'rgba(235, 233, 252, 0.4)',
-            },
-          }}
-        >
-          {connecting ? 'Joining...' : 'Join Room'}
-        </Button>
-      ) : (
+      {/* Action buttons */}
+      <Box sx={{ display: 'flex', gap: 1 }}>
         <Button
           variant="outlined"
-          onClick={onDisconnect}
+          onClick={onClearHistory}
           sx={{
             fontSize: '12px',
-            px: 2.5,
+            px: 2,
             py: 0.75,
-            minWidth: 120,
-            borderColor: 'rgba(235, 233, 252, 0.15)',
-            color: 'var(--color-text-muted)',
+            borderColor: 'rgba(235, 233, 252, 0.1)',
+            color: 'var(--color-text-dim)',
             '&:hover': {
-              borderColor: 'rgba(235, 233, 252, 0.3)',
-              color: 'var(--color-text)',
-              background: 'rgba(235, 233, 252, 0.04)',
+              borderColor: 'rgba(220, 60, 60, 0.4)',
+              color: 'rgba(240, 100, 100, 0.85)',
+              background: 'rgba(220, 60, 60, 0.06)',
             },
           }}
         >
-          Leave Room
+          Clear History
         </Button>
-      )}
+
+        {!connected ? (
+          <Button
+            variant="contained"
+            onClick={onConnect}
+            disabled={connecting}
+            sx={{
+              background: 'linear-gradient(135deg, #3a31d8 0%, #3f39fb 100%)',
+              color: '#ebe9fc',
+              fontSize: '12px',
+              px: 2.5,
+              py: 0.75,
+              minWidth: 120,
+              '&:hover': {
+                background: 'linear-gradient(135deg, #4a41e8 0%, #5f5afc 100%)',
+              },
+              '&:disabled': {
+                background: 'rgba(63, 57, 251, 0.3)',
+                color: 'rgba(235, 233, 252, 0.4)',
+              },
+            }}
+          >
+            {connecting ? 'Joining...' : 'Join Room'}
+          </Button>
+        ) : (
+          <Button
+            variant="outlined"
+            onClick={onDisconnect}
+            sx={{
+              fontSize: '12px',
+              px: 2.5,
+              py: 0.75,
+              minWidth: 120,
+              borderColor: 'rgba(235, 233, 252, 0.15)',
+              color: 'var(--color-text-muted)',
+              '&:hover': {
+                borderColor: 'rgba(235, 233, 252, 0.3)',
+                color: 'var(--color-text)',
+                background: 'rgba(235, 233, 252, 0.04)',
+              },
+            }}
+          >
+            Leave Room
+          </Button>
+        )}
+      </Box>
     </Box>
   )
 }
