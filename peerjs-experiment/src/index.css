@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-text: #ebe9fc;
+  --color-bg: #15161a;
+  --color-primary: #3a31d8;
+  --color-secondary: #573e92;
+  --color-accent: #3f39fb;
+  --color-bg-surface: #1c1d23;
+  --color-bg-elevated: #22232c;
+  --color-border: rgba(235, 233, 252, 0.08);
+  --color-border-strong: rgba(235, 233, 252, 0.15);
+  --color-text-muted: rgba(235, 233, 252, 0.45);
+  --color-text-dim: rgba(235, 233, 252, 0.25);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
